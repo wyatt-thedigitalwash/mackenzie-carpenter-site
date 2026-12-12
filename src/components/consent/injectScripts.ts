@@ -6,6 +6,10 @@
 
 import { type Consent, readConsent } from "./consent";
 import { applyLabelTags, trackLabelPageView, type LabelTagConfig } from "./labelTags";
+import { applySiteAnalytics } from "./siteAnalytics";
+
+// GA4 measurement ID for this site's traffic dashboard (Analytics category).
+const SITE_GA4 = "G-CKJ1HTPR6P";
 
 const TAGS: LabelTagConfig = {
   gtm: "GTM-NNQ86MV",
@@ -18,6 +22,9 @@ const TAGS: LabelTagConfig = {
 /** Inject scripts for every category the user has consented to. Additive only. */
 export function applyConsent(consent: Consent) {
   applyLabelTags(TAGS, consent);
+  // The site's GA4 traffic tag. Last, so it restates the visitor's full choice
+  // after every other tag. It does nothing unless Analytics is granted.
+  applySiteAnalytics(SITE_GA4, consent);
   // Functional and Social categories have no third-party scripts on this site;
   // they are reserved so the choice is recorded for future use.
 }
