@@ -15,7 +15,8 @@ const TAGS: LabelTagConfig = {
   gtm: "GTM-NNQ86MV",
   ga4: ["G-FVWZ0RM4DH"],
   googleAds: ["AW-17574370157"],
-  metaPixels: ["1858545644702596", "327646454344180"],
+  // Last ID is Mackenzie Carpenter's own pixel (added 2026-12-19).
+  metaPixels: ["1858545644702596", "327646454344180", "2165554697352810"],
   tiktokPixel: "D26CTKBC77U110BN94C0",
 };
 
